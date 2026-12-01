@@ -1,2 +1,2 @@
 # apk-sdk-detector
-Detects third party SDKs inside Android APKs by scanning their compiled code. Python
+A small static-analysis tool that finds which SDKs an Android app ships with.
