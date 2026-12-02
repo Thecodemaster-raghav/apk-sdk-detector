@@ -19,5 +19,3 @@ def detect_sdks(filename):
         for name in apk_files:
             byte_names = read_bytes.read(name)
             print(name, len(byte_names))
-
-print(detect_sdks(filename))
