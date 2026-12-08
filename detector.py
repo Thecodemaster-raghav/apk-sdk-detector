@@ -45,5 +45,30 @@ def discover(filename):
             resulted_names.extend(names_found)
     return resulted_names
 
+# returning the prefix of the names inside the apk
+test_name = [b"Lokhttp3/internal/Util;", b"Lcom/google/gson/Gson;", b"LTt;"]
+DOMAIN_START = {b"com", b"org", b"io", b"net"}
+def prefix_of(name):
+    trimmed_name = name[1:-1]
+    if not b"/" in trimmed_name:
+        label = "(obfuscated)"
+        return label
+    else:
+        segments = trimmed_name.split(b"/")
+        if segments[0][1:] == b"L" and segments[0][1].islower():
+            segments[0] = segments[0][1:]
+        if segments[0] in DOMAIN_START:
+            kept = segments[:3]
+        else:
+            kept = segments[2][:1].isupper()
+        prefix = b"/".join(kept)
+    return prefix
+
+counts = {}
 result = discover(filename)
-print(f"length: {len(result)}, names: {result[:10]}")
+for each_class_name in result:
+    prefix = prefix_of(each_class_name)
+    if prefix not in counts:
+        counts[prefix] = 0
+    counts[prefix] += 1
+print(counts)
