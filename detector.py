@@ -1,5 +1,6 @@
 # importing the zipfile
 import zipfile
+import re
 
 filename = "samples/com.shifenmiao.app_159.apk"
 # opening the samples zip
@@ -33,4 +34,16 @@ def detect_sdks(filename):
                     sdk_files.add(sdk_name)
     return sorted(sdk_files)
 
-print(detect_sdks(filename))
+# using findall to read bytes 
+def discover(filename):
+    apk_file_names = openfile(filename)
+    resulted_names = []
+    with zipfile.ZipFile(filename, "r") as archive:
+        for each_name in apk_file_names:
+            read_byte_names = archive.read(each_name)
+            names_found = re.findall(rb"L[a-zA-Z0-9_/$]+;", read_byte_names)
+            resulted_names.extend(names_found)
+    return resulted_names
+
+result = discover(filename)
+print(f"length: {len(result)}, names: {result[:10]}")
