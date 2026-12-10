@@ -60,7 +60,7 @@ def prefix_of(name):
         if segments[0] in DOMAIN_START:
             kept = segments[:3]
         else:
-            kept = segments[2][:1].isupper()
+            kept = segments[:1]
         prefix = b"/".join(kept)
     return prefix
 
