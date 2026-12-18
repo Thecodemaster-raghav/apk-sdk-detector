@@ -51,16 +51,15 @@ DOMAIN_START = {b"com", b"org", b"io", b"net"}
 def prefix_of(name):
     trimmed_name = name[1:-1]
     if not b"/" in trimmed_name:
-        label = "(obfuscated)"
+        label = b"(obfuscated)"
         return label
     else:
         segments = trimmed_name.split(b"/")
-        if segments[0][1:] == b"L" and segments[0][1].islower():
-            segments[0] = segments[0][1:]
-        if segments[0] in DOMAIN_START:
-            kept = segments[:3]
+        package = segments[:-1]
+        if package[0] in DOMAIN_START:
+            kept = package[:3]
         else:
-            kept = segments[:1]
+            kept = package[:1]
         prefix = b"/".join(kept)
     return prefix
 
@@ -71,4 +70,7 @@ for each_class_name in result:
     if prefix not in counts:
         counts[prefix] = 0
     counts[prefix] += 1
-print(counts)
+
+print(prefix_of(b"Lorg/json/JSONArray;"))
+print(prefix_of(b"Lcom/squareup/okhttp3/Call;"))
+print(prefix_of(b"Landroidx/core/app/NotificationCompat;"))
