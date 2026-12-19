@@ -33,6 +33,7 @@ def detect_sdks(filename):
                 if pattern in byte_names:
                     sdk_files.add(sdk_name)
     return sorted(sdk_files)
+print(len(detect_sdks(filename)))
 
 # using findall to read bytes 
 def discover(filename):
@@ -41,7 +42,7 @@ def discover(filename):
     with zipfile.ZipFile(filename, "r") as archive:
         for each_name in apk_file_names:
             read_byte_names = archive.read(each_name)
-            names_found = re.findall(rb"L[a-zA-Z0-9_/$]+;", read_byte_names)
+            names_found = re.findall(rb"L[a-z][a-zA-Z0-9_/$]*;", read_byte_names)
             resulted_names.extend(names_found)
     return resulted_names
 
@@ -70,7 +71,10 @@ for each_class_name in result:
     if prefix not in counts:
         counts[prefix] = 0
     counts[prefix] += 1
+print(counts)
 
+print(len(discover(filename)))
+print(sum(counts.values()))
 print(prefix_of(b"Lorg/json/JSONArray;"))
 print(prefix_of(b"Lcom/squareup/okhttp3/Call;"))
 print(prefix_of(b"Landroidx/core/app/NotificationCompat;"))
